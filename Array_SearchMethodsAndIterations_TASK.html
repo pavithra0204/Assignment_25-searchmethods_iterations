@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Array Methods Styled</title>
+    <style>
+      body {
+        font-family: Arial;
+        padding: 20px;
+        background: #f5f5f5;
+       
+      }
+
+      h2 {
+        margin-bottom: 20px;
+
+      }
+
+      #arrayBox {
+        background: #e3f2fd;
+        padding: 10px;
+        margin-left: 0 ;
+        width: 320px;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        text-align: left;
+      
+        
+      }
+
+      button {
+        display: block;
+        margin: 10px 0;
+        padding: 12px;
+        width: 320px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      /* Different button styles */
+      .mapBtn {
+        background: #ff6b6b;
+      }
+      .filterBtn {
+        background: #4ecdc4;
+      }
+      .reduceBtn {
+        background: #ffa502;
+      }
+      .findBtn {
+        background: #6c5ce7;
+      }
+      .includesBtn {
+        background: #2ed573;
+      }
+
+      /* Output base style */
+      #output {
+        background: #fff3e0;
+        margin-top: 20px auto;
+        padding: 15px;
+        border-radius: 10px;
+        white-space: pre-line;
+        font-weight: bold;
+        color: #d84315;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        font-size: 16px;
+        width: 100%;
+         border-left: 5px solid blue;
+       
+      }
+
+      /* Different output styles */
+      .mapStyle {
+        background: #ffe0e0;
+        border-left: 6px solid #ff6b6b;
+      }
+      .filterStyle {
+        background: #e0f7f5;
+        border-left: 6px solid #4ecdc4;
+      }
+      .reduceStyle {
+        background: #fff3cd;
+        border-left: 6px solid #ffa502;
+      }
+      .findStyle {
+        background: #ecebff;
+        border-left: 6px solid #6c5ce7;
+      }
+      .includesStyle {
+        background: #e6ffef;
+        border-left: 6px solid #2ed573;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Array Methods with Different Styles</h2>
+     <div id = "arrayBox">
+        current numbers:[5,12,8,130,44]
+    </div>
+
+
+    <button class="mapBtn" onclick="useMap()">map() - Double Numbers</button>
+    <button class="filterBtn" onclick="useFilter()">
+      filter() - Even Numbers
+    </button>
+    <button class="reduceBtn" onclick="useReduce()">reduce() - Sum</button>
+    <button class="findBtn" onclick="useFind()">find() - First > 10</button>
+    <button class="includesBtn" onclick="useIncludes()">
+      includes() - Check Value
+    </button>
+
+    <div id="output"></div>
+   
+    <script>
+      const numbers = [5, 12, 8, 130, 44];
+        function show(text){
+      const output = document.getElementById("output").innerText = text;
+
+    
+      }
+
+      // map()
+      function useMap() {
+        const result = numbers.map((num) => num * 2);
+        show(
+          `map():
+* Doubled Array: ${result}`,
+          "mapStyle",
+        );
+      }
+
+      // filter()
+      function useFilter() {
+        const result = numbers.filter((num) => num % 2 === 0);
+        show(
+          `filter():
+* Even Numbers: ${result}`,
+          "filterStyle",
+        );
+      }
+
+      // reduce()
+      function useReduce() {
+        const result = numbers.reduce((acc, curr) => acc + curr, 0);
+        show(
+          `reduce():
+* Sum: ${result}`,
+          "reduceStyle",
+        );
+      }
+
+      // find()
+      function useFind() {
+        const result = numbers.find((num) => num > 10);
+        show(
+          `find():
+* First > 10: ${result}`,
+          "findStyle",
+        );
+      }
+
+      // includes()
+      function useIncludes() {
+        const value = 8;
+        const result = numbers.includes(value);
+        show(
+          `includes():
+* Is ${value} present? ${result}`,
+          "includesStyle",
+        );
+      }
+    </script>
+  </body>
+</html>
